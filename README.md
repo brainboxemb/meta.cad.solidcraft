@@ -26,9 +26,10 @@ or dependency graph.
 | [`docker.cad.solidcraft`](https://github.com/brainboxemb/docker.cad.solidcraft) | Versioned SolidCraft and reference runtime images |
 | [`tool.py.lib.ci`](https://github.com/brainboxemb/tool.py.lib.ci) | Generic Python library-CI tooling used by this family |
 | [`tool.py.lib.ci.test`](https://github.com/brainboxemb/tool.py.lib.ci.test) | External acceptance for generic Python library CI |
+| [`tool.cad.git-project`](https://github.com/brainboxemb/tool.cad.git-project) | Safe local Git/GitHub workflow for CAD/Forge development |
 
 "Covered" means these repositories can share documentation structure and
-changelog guidance. It does **not** mean all ten use every template, that meta
+changelog guidance. It does **not** mean all eleven use every template, that meta
 owns their implementation, or that generic tooling becomes CAD-specific.
 
 Additional repositories are included only by an explicit update to this list;
@@ -40,6 +41,9 @@ being owned by the same GitHub account alone is not sufficient.
   cross-repository constraints for runtime performance, development-cycle
   performance and agent-manageable structure. Consumer repositories own the
   concrete implementation and measurements.
+- [`docs/local-codex-development.md`](docs/local-codex-development.md) —
+  user-facing workflow for ChatGPT planning/review, local VS Code + Codex
+  implementation and policy-safe repository/GitHub handoff.
 
 ## Shared templates
 
@@ -69,6 +73,8 @@ authoritative.
 
 - [`AGENTS.md`](AGENTS.md) — maintenance instructions and language rules.
 - [`docs/plan.md`](docs/plan.md) — unfinished work in this meta repository.
+- [`docs/local-codex-development.md`](docs/local-codex-development.md) —
+  practical local development workflow and required safe command surface.
 
 Prefer links over copied policy and add a shared rule only when there is real
 cross-repository need.

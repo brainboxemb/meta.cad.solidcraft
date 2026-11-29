@@ -1,71 +1,28 @@
 # meta.cad.solidcraft repository plan
 
-This file is the current source of truth for unfinished work in
-`meta.cad.solidcraft`.
+This file contains only unfinished work in `meta.cad.solidcraft`.
 
-## Current accepted baseline
+## Repository development models
 
-The repository exists as a deliberately small shared home for SolidCraft/CAD
-conventions and templates.
+Meta #20 defines when a repository should use the light main-only model versus
+the complex main/dev/optional-exp model and which template must prove reusable
+infrastructure before consumer adoption.
 
-The explicitly covered repository family and ownership boundaries are listed
-in `README.md`; do not duplicate that inventory or transient repository state
-in this plan.
+## Shared Hugo base
 
-No executable CI, verification, runtime or product-CAD implementation belongs
-here.
+Meta #1 owns the remaining shared Hugo-base decision before further CAD/Forge
+presentation divergence.
 
-## Active workstreams
+## Shared command conventions
 
-### WS1 — shared repository documentation structure
+Meta #13 remains the owner for deciding whether repository issue-comment
+commands need one additional shared dispatch convention beyond the already
+repository-owned merge/release workflows.
 
-Maintain small shared structural templates for:
+## Plain-language API guidance
 
-- repository plans at `templates/docs/plan.md`;
-- repository handoffs at `templates/docs/handoff.md`, consumed at
-  `docs/handoff.md`;
-- repository changelogs at `templates/docs/CHANGELOG.md`, with version plus ISO
-  release date and generic change-domain classification.
+Meta #14 remains the owner for extending the existing plain-language guidance
+to code and public API naming where that shared rule is actually useful.
 
-The handoff is an entrypoint only. Current execution state remains in GitHub and
-the consumer's `docs/plan.md`.
-
-### WS2 — shared model-description contract
-
-Forge #703 defines the canonical reusable `model.yml` description contract.
-CAD #205 will adopt that contract once the owner decision is complete.
-
-Keep this work descriptive only; build execution and generated verification
-facts remain outside `model.yml`.
-
-## Open issue assignment
-
-| Issue | Repository | Status | Next action |
-| --- | --- | --- | --- |
-| #2 | meta | now | Continue coordination of tool.cad.ci API/architecture qualification without taking implementation ownership. |
-| #1 | meta | now | Finish the shared Hugo-base decision before more CAD/Forge page divergence. |
-| #205 | CAD | next | Adopt the canonical shared `model.yml` contract after Forge #703. |
-| #204 | CAD | next | Remove derived SCPC command counts from model metadata. |
-| #206 | CAD | later | Remove Forge-owned reference implementations from the product CAD repository. |
-
-## Shared engineering principles
-
-The repository now owns a small durable convention for runtime performance,
-development-cycle performance and agent-manageable repository structure at
-`docs/engineering-principles.md`. Concrete budgets and implementation remain
-with consumer repositories.
-
-## Recently completed
-
-- Created `meta.cad.solidcraft` as a narrow owner for shared CAD/SolidCraft
-  conventions.
-- Established explicit language rules for maintained engineering text.
-- Established the shared repository-plan structure.
-- Established generic shared changelog guidance: actual version/date and
-  separate public API, dependency, infrastructure, internal and documentation
-  domains; documented the covered repository family in README.
-- Established the shared `docs/handoff.md` convention with one complete copyable handoff-message block, and adopted it in Forge and the product CAD repository.
-
-## Next checkpoint
-
-Keep the shared documentation conventions small and finish the remaining active meta work without centralizing consumer status.
+Do not copy consumer issue inventories, completed work or qualification history
+into this plan.
