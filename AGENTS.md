@@ -39,6 +39,14 @@ Language use is a repository contract, not a per-file preference.
   do not silently rewrite unrelated historical evidence merely for language
   consistency.
 
+## Python coding style
+
+Shared Python source conventions live in `docs/python-coding-style.md`.
+Use the Google Python Style Guide as the general baseline and the shared
+public/high-level-first stepdown rule for maintained Python libraries, tools,
+support scripts and tests. Consumer repositories own their concrete lint/static
+checks and may add only repository-specific architecture or ownership rules.
+
 ## Write simply
 
 Use normal engineering language. Use the names that exist in the code and in
