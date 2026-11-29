@@ -123,20 +123,33 @@ The presence of unit tests alone does not justify `dev`, `exp`,
 Shared repository infrastructure is proven in a template project before a
 production consumer becomes the first implementation.
 
-The sequence is:
+This rule applies at every repository class boundary. A pattern proven in the
+light tool template is not automatically considered proven for a Forge/library
+repository with a different branch and CI model.
+
+For the current local Codex/Git workflow the required chain is:
 
 ```text
-requirement / design
+template.cad.tool-project
         |
+        | prove light repository/test baseline
         v
-appropriate template project
+tool.cad.git-project
         |
-        +--> tests / acceptance
-        +--> documentation
-        |
+        | implement and prove cad-git behavior
         v
-production consumer adoption
+template.cad.library
+        |
+        | prove main/dev/exp + build.yml + VS Code integration
+        v
+lib.py.solidcraft.forge
 ```
+
+Forge must never be the first consumer of a new reusable library-repository
+infrastructure behavior.
+
+For CAD model-project infrastructure the equivalent consumer path starts at
+`template.cad.model-project` before the product CAD repository adopts it.
 
 This applies to branch policy, CI shape, local developer tooling integration,
 build selection, publication layout and similar repository infrastructure.
@@ -152,14 +165,17 @@ Current mapping:
 | --- | --- |
 | CAD model project | `template.cad.model-project` |
 | Forge/library-style CAD repository | `template.cad.library` |
-| Light CAD support/tool repository | proposed `template.cad.tool-project` |
+| Light CAD support/tool repository | `template.cad.tool-project` |
 
-The light template does not yet exist. Until it does, new light-repository
-infrastructure may be prototyped for learning but is not treated as the accepted
-family pattern.
+`template.cad.tool-project` is the implementation/acceptance owner for the
+light model.
 
-`tool.cad.git-project` PR #1 is therefore a prototype of the command
-implementation, not yet the accepted repository-infrastructure baseline.
+`tool.cad.git-project` PR #1 remains a command prototype until it adopts the
+accepted light-template baseline.
+
+The reusable `cad-git` integration for Forge/library repositories is tracked
+in `template.cad.library` #124 and must be accepted there before Forge adopts
+it.
 
 ## Adoption discipline
 
@@ -169,6 +185,8 @@ When a template pattern is accepted:
 2. adopt it in the consumer with the smallest repository-specific delta;
 3. keep consumer-specific product behavior out of the template;
 4. if the consumer discovers a generic infrastructure defect, fix/prove it in
-   the template first, then update the consumer.
+   the template first, then update the consumer;
+5. when crossing into another repository class, prove the integration again in
+   that class's template before the real consumer.
 
 This avoids slowly creating different branch/CI conventions in every repository.
