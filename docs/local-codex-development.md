@@ -109,10 +109,26 @@ The user should not need to remember:
 Those rules remain repository policy. Local helper tooling should inspect the
 repository and perform or request only allowed actions.
 
+## Tool owner
+
+The executable implementation is owned by a new focused repository:
+
+`brainboxemb/tool.cad.git-project`
+
+This is intentionally separate from the older generic `tool.git-project`.
+The new tool starts with the current SolidCraft/CAD workflow as its only scope
+and must not inherit legacy dependency/bootstrap or Moon behavior merely
+because an older repository already contains generic Git tooling.
+
+`meta.cad.solidcraft` owns the shared workflow and user contract.
+`tool.cad.git-project` owns the executable local Git/GitHub helper.
+Consumer repositories such as Forge own their branch rules, build selection and
+other repository-specific policy.
+
 ## Required local command surface
 
-The exact executable owner is separate from this meta repository. The shared
-contract is a small human-facing command surface with these actions.
+The first implementation should provide a small human-facing command surface
+with these actions.
 
 ### `status`
 
@@ -224,16 +240,23 @@ normal answer to a user mistake.
 
 ## Script ownership
 
-This meta repository owns the workflow and command contract, not the executable
-Git implementation.
+`tool.cad.git-project` owns the executable implementation of the command
+surface above.
 
-The implementation should be placed with the narrowest existing tooling owner
-that can serve the covered repositories. Repository-specific hooks/config stay
-with the consumer repository.
+The helper must remain small and Git/GitHub-focused:
 
-The helper must read repository policy/configuration rather than hard-code one
-Forge branch model globally. Forge and the CAD catalog already differ in their
-permanent lanes and release behavior.
+- no CAD compiler/build implementation;
+- no Forge compiler logic;
+- no copied merge-policy implementation;
+- no generic dependency/bootstrap framework;
+- no requirement to adopt the legacy `tool.git-project` configuration model.
+
+Repository-specific configuration or thin adapters stay with the consumer when
+needed. The helper should read consumer policy/configuration rather than
+hard-code one Forge branch model globally.
+
+Forge is the first consumer and vertical slice. The CAD catalog follows only
+after the Forge flow is proven.
 
 ## Forge-specific mapping
 
@@ -267,17 +290,18 @@ open VS Code
 open lib.py.solidcraft.forge
 ask Codex to work on issue #812
 
-repo-tool status
-repo-tool start 812
+cad-git status
+cad-git start 812
 # Codex edits and tests
-repo-tool check
-repo-tool save
-repo-tool pr
+cad-git check
+cad-git save
+cad-git pr
 
 # after review / CI
-repo-tool finish
+cad-git finish
 ```
 
-The concrete executable name is intentionally not standardized here until the
-proper tooling owner is chosen. The important contract is the small set of
-safe user actions and their behavior.
+The executable name `cad-git` is the proposed short local command. The
+repository name remains `tool.cad.git-project`. A PowerShell launcher may be
+used on Windows, but the user-facing actions and semantics should remain the
+same across supported local environments.
