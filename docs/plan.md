@@ -52,15 +52,19 @@ The shared contract covers:
 - safety requirements for starting work, checking, saving, opening PRs,
   requesting integration, synchronization, release and recovery.
 
-Meta owns only this workflow/command contract. Executable generic Git tooling
-must live with its proper tooling owner and repository-specific behavior remains
-with each consumer.
+The executable owner is a new focused repository,
+`brainboxemb/tool.cad.git-project`. It starts with Forge as its first consumer
+and must remain a small Git/GitHub workflow tool rather than inheriting the
+older generic `tool.git-project` dependency/bootstrap architecture.
+
+Meta owns only the workflow/command contract. Forge and other consumers retain
+their repository-specific branch, build and merge policy.
 
 ## Open issue assignment
 
 | Issue | Repository | Status | Next action |
 | --- | --- | --- | --- |
-| #18 | meta | now | Finish the local Codex workflow, choose the executable tooling owner and map the first Forge implementation. |
+| #18 | meta | now | Finish the shared workflow contract and bootstrap `tool.cad.git-project` with Forge as the first consumer. |
 | #2 | meta | now | Continue coordination of tool.cad.ci API/architecture qualification without taking implementation ownership. |
 | #1 | meta | now | Finish the shared Hugo-base decision before more CAD/Forge page divergence. |
 | #205 | CAD | next | Adopt the canonical shared `model.yml` contract after Forge #703. |
@@ -87,5 +91,5 @@ with consumer repositories.
 
 ## Next checkpoint
 
-Complete Meta #18 by selecting the executable tooling owner and proving the
-first Forge user flow without centralizing implementation in this repository.
+Complete Meta #18 by finalizing the command contract, then bootstrap
+`tool.cad.git-project` and prove the first Forge local VS Code + Codex flow.
