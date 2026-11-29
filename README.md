@@ -8,32 +8,9 @@ repository and CAD model repository can all use the same changelog guidance.
 This is not an implementation repository, portfolio-wide policy system or
 second issue tracker.
 
-## Repositories in scope
+## Repository overview
 
-The following repositories are covered by the shared *documentation* conventions.
-The table records their responsibilities, not their live status, version pins
-or dependency graph.
-
-| Repository | Responsibility |
-| --- | --- |
-| [`lib.py.solidcraft.forge`](https://github.com/brainboxemb/lib.py.solidcraft.forge) | Forge Python CAD modeling API and compiler |
-| [`lib.py.solidcraft.cmd`](https://github.com/brainboxemb/lib.py.solidcraft.cmd) | Thin Python facade for native SolidCraft commands |
-| [`2026-011-02.cad.solidcraft`](https://github.com/brainboxemb/2026-011-02.cad.solidcraft) | Product/project CAD models and catalog |
-| [`lib.py.cad.ci`](https://github.com/brainboxemb/lib.py.cad.ci) | Reusable CAD-CI engine and build logic |
-| [`tool.cad.ci`](https://github.com/brainboxemb/tool.cad.ci) | Thin CAD-CI command/workflow adapter |
-| [`tool.cad.ci.test`](https://github.com/brainboxemb/tool.cad.ci.test) | External acceptance of released CAD-CI |
-| [`lib.py.cad.verification`](https://github.com/brainboxemb/lib.py.cad.verification) | Reusable CAD verification contracts/adapters |
-| [`docker.cad.solidcraft`](https://github.com/brainboxemb/docker.cad.solidcraft) | Versioned SolidCraft and reference runtime images |
-| [`tool.py.lib.ci`](https://github.com/brainboxemb/tool.py.lib.ci) | Generic Python library-CI tooling used by this family |
-| [`tool.py.lib.ci.test`](https://github.com/brainboxemb/tool.py.lib.ci.test) | External acceptance for generic Python library CI |
-| [`tool.cad.git-project`](https://github.com/brainboxemb/tool.cad.git-project) | Safe local Git/GitHub workflow for CAD/Forge development |
-
-"Covered" means these repositories can share documentation structure and
-changelog guidance. It does **not** mean all eleven use every template, that meta
-owns their implementation, or that generic tooling becomes CAD-specific.
-
-Additional repositories are included only by an explicit update to this list;
-being owned by the same GitHub account alone is not sufficient.
+**[CAD repository overview](docs/repositories.md)** — grouped links and one-line responsibilities for the SolidCraft/CAD repository family, including model projects, tools, libraries, CI, templates and earlier experiments. The page also identifies the existing explicit documentation-convention scope (†); navigation links do not extend that scope.
 
 ## Shared engineering principles
 

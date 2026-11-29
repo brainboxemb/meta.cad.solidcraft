@@ -125,7 +125,7 @@ of change (Added/Changed/Fixed/etc.). Use only meaningful nonempty domains.
 Prioritize external impact and migration notes. Avoid duplicating entries,
 inventing versions and turning a changelog into a commit log.
 
-The covered repositories are listed explicitly in `README.md`; do not infer
+The covered repositories are marked explicitly in `docs/repositories.md`, linked from `README.md`; do not infer
 scope from the account or repo prefix alone. Each consumer owns its actual
 release notes and implementation.
 
