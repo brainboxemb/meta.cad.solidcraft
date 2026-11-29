@@ -59,7 +59,7 @@ The current template mapping is:
 
 | Issue | Repository | Status | Next action |
 | --- | --- | --- | --- |
-| #20 | meta | now | Accept the light/integrated models and template-first rule; create/prove the light tool template before adopting it in `tool.cad.git-project`. |
+| #20 | meta | now | Accept the light/integrated models and staged template-first rule. `template.cad.tool-project` is now green; next adopt it in `tool.cad.git-project`, then prove `cad-git` integration in `template.cad.library` #124 before Forge. |
 | #2 | meta | now | Continue coordination of tool.cad.ci API/architecture qualification without taking implementation ownership. |
 | #1 | meta | now | Finish the shared Hugo-base decision before more CAD/Forge page divergence. |
 | #205 | CAD | next | Adopt the canonical shared `model.yml` contract after Forge #703. |
@@ -89,6 +89,6 @@ implementation remain with their owning repositories/templates.
 
 ## Next checkpoint
 
-Accept Meta #20, then prove the light repository infrastructure in its template
-before treating the current `tool.cad.git-project` prototype as production
-baseline.
+Accept Meta #20. The light template baseline is now proven; next adopt it in
+`tool.cad.git-project`. After the command workflow is accepted, prove its
+library-repository integration in `template.cad.library` #124 before Forge.
