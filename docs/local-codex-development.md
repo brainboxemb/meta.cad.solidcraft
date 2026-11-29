@@ -1,307 +1,239 @@
 # Local Codex development workflow
 
 This document defines the shared user workflow for developing SolidCraft/CAD
-repositories with ChatGPT, VS Code and local Codex.
+repositories with ChatGPT, local VS Code + Codex and GitHub.
 
-It is intentionally user-facing. The goal is that the user should not need to
-remember repository-specific Git mechanics or merge methods.
+The goal is simple: repository work should not require the user to remember raw
+Git sequences, branch integration methods or long chat history.
 
-## Roles
+## Responsibility split
 
 ### ChatGPT
 
-Use ChatGPT for:
+Use ChatGPT mainly for:
 
-- architecture and API discussion;
-- change/design documents;
-- repository plans;
-- reviewing a completed local implementation;
-- inspecting GitHub state and deciding the next work block.
+- architecture and API decisions;
+- change/design work;
+- planning and review;
+- inspecting live GitHub state;
+- choosing the next meaningful work block.
 
-Repository documents and GitHub state are the handoff boundary. Do not rely on
-a long chat transcript as the only source of implementation context.
+Accepted constraints and work state belong in repository documents and GitHub,
+not only in a long conversation.
 
 ### VS Code + Codex
 
-Use local Codex for:
+Use local Codex mainly for:
 
-- reading the checked-out repository;
+- reading the checked-out repository and its maintained guidance;
 - implementing one accepted work block;
 - running local tests and focused checks;
 - updating code and repository-owned documentation;
 - preparing the work for review.
 
-Codex should work from the repository state and its maintained documents rather
-than requiring a copy of the complete ChatGPT discussion.
+Open the **repository root** in VS Code. Do not open only a package, module or
+model subdirectory when the agent needs repository policy and build context.
 
-### GitHub
+### Repository and GitHub
 
-GitHub remains the shared observable state:
+The repository is the durable handoff boundary between ChatGPT and local
+Codex.
 
-- issues define the tracked change;
+GitHub provides the shared observable state:
+
+- issues track logical changes;
 - branches contain work;
-- pull requests expose the implementation for review;
-- CI provides accepted remote evidence;
-- repository merge-policy automation decides how integration happens.
+- pull requests expose changes for review;
+- CI provides remote acceptance evidence;
+- repository-owned merge/release workflows remain authoritative.
 
-## Forge: what to open in VS Code
+The intended loop is:
 
-For normal Forge development, clone or open the repository:
+```text
+ChatGPT
+  architecture / design / review
+        |
+        v
+repository documents + GitHub issue
+        |
+        v
+VS Code + Codex
+  implementation / tests
+        |
+        v
+branch + PR + CI
+        |
+        v
+ChatGPT or next local work block
+```
+
+A fresh chat should be able to continue by reading the repository and live
+GitHub state. It should not need a copied transcript of previous implementation
+work.
+
+## What to open
+
+For Forge, open:
 
 `brainboxemb/lib.py.solidcraft.forge`
 
-Open the **repository root** in VS Code, not only `cadlib/` or a model
-subdirectory.
+at the repository root.
 
-The root is important because Codex must be able to see:
+The same principle applies to other repositories. Codex should be able to see
+at least the repository guidance, current plan, build/test configuration and
+the implementation owners involved in the change.
 
-- `AGENTS.md` — repository rules and branch/merge policy;
-- `docs/plan.md` — current planned work;
-- `docs/architecture.md` — architecture;
-- `docs/requirements.md` — requirements;
-- `docs/development.md` — Forge development rules;
-- `build.yml` and `ci.yml` — focused branch/build selection;
-- `cadlib/`, `modules/`, `models/` and `api-probes/` — implementation
-  owners.
+A normal first instruction can be:
 
-Keep the VS Code Explorer, Source Control view and Codex panel available. Use
-the integrated terminal for repository commands and test output.
+> Work on issue #<number>. Read AGENTS.md and the maintained repository
+> documents first. Inspect the current Git state before changing anything.
+> Implement only the selected work, run the relevant local tests and use the
+> repository's safe workflow commands. Do not choose a merge method yourself.
 
-## Starting a Forge work session
+## Executable owner
 
-The intended user flow is:
-
-1. open the Forge repository root in VS Code;
-2. open the Codex panel;
-3. tell Codex which issue/change/work block to implement;
-4. let Codex first inspect the repository state and required documentation;
-5. let the repository helper command create/switch to the correct work branch;
-6. implement and test the requested work block;
-7. inspect the diff and test result;
-8. let the helper command push/open or update the pull request;
-9. return to ChatGPT for review when architectural or acceptance review is
-   useful.
-
-A suitable first Codex instruction is:
-
-> Work on Forge issue #<number>. Read AGENTS.md, the current main version of
-> docs/plan.md, docs/architecture.md, docs/requirements.md and
-> docs/development.md first. Inspect the current Git state before changing
-> anything. Implement only the accepted work block, run the relevant tests and
-> prepare the branch/PR according to repository policy. Do not choose a merge
-> method yourself.
-
-This is deliberately small. The repository should provide the implementation
-context.
-
-## Git should be a user workflow, not a memory test
-
-The user should not need to remember:
-
-- whether work starts from `dev`, `exp` or `main`;
-- the allowed branch prefix;
-- whether a branch needs focused `build.yml` selection;
-- whether an integration is squash or merge commit;
-- whether permanent branches should be synchronized;
-- which merge method applies to release work;
-- whether a source branch is safe to remove.
-
-Those rules remain repository policy. Local helper tooling should inspect the
-repository and perform or request only allowed actions.
-
-## Tool owner
-
-The executable implementation is owned by a new focused repository:
+The shared executable helper is owned by:
 
 `brainboxemb/tool.cad.git-project`
 
-This is intentionally separate from the older generic `tool.git-project`.
-The new tool starts with the current SolidCraft/CAD workflow as its only scope
-and must not inherit legacy dependency/bootstrap or Moon behavior merely
-because an older repository already contains generic Git tooling.
+The accepted first stable version is `v0.1.0`.
 
-`meta.cad.solidcraft` owns the shared workflow and user contract.
-`tool.cad.git-project` owns the executable local Git/GitHub helper.
-Consumer repositories such as Forge own their branch rules, build selection and
-other repository-specific policy.
+The tool is deliberately separate from the older generic `tool.git-project`.
+It owns safe local Git/GitHub workflow only. It does not own CAD compilation,
+consumer merge policy, release publication or dependency/bootstrap
+orchestration.
 
-## Required local command surface
+Consumer repositories provide a small machine-readable policy contract. The
+tool validates that policy and performs only the local operations it owns.
 
-The first implementation should provide a small human-facing command surface
-with these actions.
+Reusable Forge/library integration is proven in
+`brainboxemb/template.cad.library` before Forge adopts it.
 
-### `status`
+## Accepted user-facing command surface
 
-Show, in plain language:
+The stable `v0.1.0` command surface is intentionally small.
 
-- repository;
-- current branch;
-- dirty/clean state;
-- related issue/PR if known;
-- base/integration target;
-- whether local and remote branches differ;
-- focused build/test selection if relevant;
-- next safe action.
+### `cad-git status`
 
-This command must not modify the repository.
+Read-only explanation of the current repository state and next safe local
+action.
 
-### `start <issue>`
+### `cad-git start <issue>`
 
-Start normal issue work safely.
+Start normal issue work from the consumer-configured base branch.
 
-It should:
+It refuses unsafe dirty or already-short-lived starting states and updates a
+permanent base only by fast-forward.
 
-- require a clean or explicitly saved working tree;
-- fetch current remote state;
-- determine the correct source lane from repository policy;
-- update the local base branch safely;
-- create the accepted short-lived branch name;
-- update branch-local focused build selection when the repository requires it;
-- print what was done.
+### `cad-git focus ...`
 
-It must not silently rebase a shared permanent branch.
+Set branch-local focused build/test selection through an explicit consumer
+adapter.
 
-### `check`
+For Forge/library-style repositories the accepted adapter is
+`cad-library-v1`; it writes the complete known `build.yml` schema and
+validates selected repository owners instead of patching arbitrary YAML.
 
-Run the cheapest reliable local checks for the changed owner(s).
+### `cad-git save <message>`
 
-It should prefer owner-local unit/structural tests and only invoke expensive
-runtime/container checks when required by the change.
+Show the paths being saved, create a normal commit and publish the short-lived
+branch with a normal push.
 
-### `save [message]`
+It refuses permanent branches, unresolved conflicts, configured forbidden
+paths and unexpected upstreams. It never force-pushes.
 
-Safely record current work.
+### `cad-git pr`
 
-It should:
+Create or show the issue pull request after requiring a clean, fully pushed
+issue branch.
 
-- show changed files first;
-- reject obvious generated/unexpected files;
-- create a normal local commit;
-- push the current work branch;
-- never force-push a permanent shared branch.
+GitHub interaction uses the official authenticated `gh` CLI.
 
-The implementation may allow Codex to propose the commit message, but the
-operation remains reviewable.
+### `cad-git finish`
 
-### `pr`
+Require a matching open PR and green/skipped checks, then request the
+consumer-owned integration command.
 
-Open or update the pull request with:
+For the current library/Forge merge-policy model that command is `/merge`.
 
-- linked issue/change;
-- concise summary;
-- tests run;
-- known limitations;
-- correct base branch.
+The tool stops after requesting integration. It never chooses or executes
+squash, merge commit or rebase itself.
 
-### `finish`
+### `cad-git recover [--issue N]`
 
-Prepare a completed change for integration.
+Handle only explicitly safe recovery cases.
 
-It should:
+`recover --issue N` preserves accidental tracked and untracked work from a
+permanent branch, creates the normal issue branch from the current configured
+development base and reapplies that work there.
 
-- require a suitable pull request;
-- verify required checks;
-- invoke the repository-owned merge-policy path;
-- never call direct GitHub merge or choose squash/merge/rebase itself;
-- stop and explain when policy rejects the integration.
+`recover` without an issue may fast-forward a clean branch that is only
+behind its expected remote.
 
-For Forge and the current CAD repository this means using the existing
-policy-owned `/merge` command.
+Conflicts, divergent history, destructive reset, rebase and force-push remain
+outside the normal recovery path.
 
-### `sync`
+## What is deliberately not a cad-git command
 
-Synchronize permanent branches only when repository policy says the content
-requires it.
+Local implementation tests remain owned by the repository. Codex or a VS Code
+task runs the appropriate owner-local command; `cad-git` does not duplicate
+the consumer test system.
 
-It must not create routine `main -> dev` traffic merely to copy a promotion
-merge commit.
+Permanent-branch synchronization remains a repository-policy decision. The
+helper may safely prepare or recover local state, but it does not invent when a
+consumer must synchronize permanent lanes.
 
-### `release <version>`
+Release preparation/publication remains owned by the consumer repository.
+Forge, library repositories and light tool repositories have different release
+contracts. `cad-git` therefore does not replace those release owners with a
+generic release command.
 
-Prepare a release through the repository's existing release owner.
+This boundary is intentional: the local tool hides routine Git mechanics
+without becoming another CI/merge/release framework.
 
-It should validate the source lane and allowed release-only changes and then
-use the repository-owned release/merge workflow. It must not create tags or
-GitHub Releases directly when the owner workflow already exists.
+## Consumer policy mapping
 
-### `recover`
+A complex Forge/library-style repository typically configures:
 
-Explain and perform safe recovery for common states such as:
+- stable `main`;
+- permanent `dev`;
+- optional permanent `exp`;
+- issue branches such as `issue/<number>`;
+- branch-local `build.yml` focus;
+- repository-owned `/merge` integration.
 
-- changes made on the wrong local branch;
-- uncommitted work blocking a branch switch;
-- local branch behind remote;
-- rejected push;
-- merge-policy conflict path.
+A light repository may have only permanent `main` and cheap local tests.
 
-Recovery should default to preserving work. Destructive reset, history rewrite
-or force push must require an explicit exceptional path and must never be the
-normal answer to a user mistake.
+The repository model must match the actual risk and qualification cost. Shared
+infrastructure is implemented in the matching template before consumer
+adoption.
 
-## Script ownership
+## User experience
 
-`tool.cad.git-project` owns the executable implementation of the command
-surface above.
-
-The helper must remain small and Git/GitHub-focused:
-
-- no CAD compiler/build implementation;
-- no Forge compiler logic;
-- no copied merge-policy implementation;
-- no generic dependency/bootstrap framework;
-- no requirement to adopt the legacy `tool.git-project` configuration model.
-
-Repository-specific configuration or thin adapters stay with the consumer when
-needed. The helper should read consumer policy/configuration rather than
-hard-code one Forge branch model globally.
-
-Forge is the first consumer and vertical slice. The CAD catalog follows only
-after the Forge flow is proven.
-
-## Forge-specific mapping
-
-Current Forge policy includes `main`, `dev` and optional `exp`.
-
-Normal product work starts from `dev`; experimental work may target `exp`.
-Canonical plan reconciliation is a special stable-governance path from
-`main`. Release branches start from stable `main`.
-
-All source-branch integrations use the Forge merge-policy workflow. The local
-helper therefore prepares and requests integration but does not choose the
-merge method.
-
-## CAD-specific mapping
-
-The current CAD catalog has permanent source branches `main` and `dev`.
-Normal short-lived work starts from `dev`.
-
-The helper must also handle branch-local focused build selection required by the
-CAD repository before implementation starts.
-
-As with Forge, integration is requested through the repository-owned merge
-policy rather than selected locally.
-
-## Desired user experience
-
-A normal Forge change should eventually feel approximately like:
+A normal complex-repository change should be close to:
 
 ```text
-open VS Code
-open lib.py.solidcraft.forge
+open repository root in VS Code
 ask Codex to work on issue #812
 
 cad-git status
 cad-git start 812
-# Codex edits and tests
-cad-git check
-cad-git save
+cad-git focus --module <owner>
+
+# Codex edits and runs repository-owned tests
+
+cad-git save "work: issue 812"
 cad-git pr
 
-# after review / CI
+# after CI/review
 cad-git finish
 ```
 
-The executable name `cad-git` is the proposed short local command. The
-repository name remains `tool.cad.git-project`. A PowerShell launcher may be
-used on Windows, but the user-facing actions and semantics should remain the
-same across supported local environments.
+If work was accidentally started on a permanent branch:
+
+```text
+cad-git recover --issue 812
+```
+
+The user should normally choose an intent-level action, not reconstruct a raw
+Git procedure from memory.
