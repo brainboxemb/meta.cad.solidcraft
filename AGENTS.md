@@ -90,6 +90,26 @@ through the repository's normal governance/merge-policy path.
 The shared template defines structure only. It must not become a generated plan
 engine or a second issue tracker.
 
+A plan contains only unfinished work, ordering, blockers and unresolved
+decisions needed for current work. Do not keep completed issue/PR history,
+release evidence, old CI runs or a general accepted-baseline chronology in the
+plan.
+
+## Logs
+
+Historical context is optional and separate from the current plan.
+
+The shared structural reference is:
+
+`templates/docs/log.md`
+
+Use `docs/log.md` only when a concise retained note remains useful after work
+has closed. GitHub issues, pull requests, releases, tests and durable evidence
+remain the primary history.
+
+A log never owns current ordering. Do not copy routine commit SHAs, CI run ids
+or completed issue narratives into it.
+
 ## Changelogs
 
 The shared, repository-type-neutral changelog structure and classification
@@ -131,7 +151,8 @@ read `AGENTS.md` and `docs/plan.md`.
 
 Do not duplicate volatile state in a handoff: exact current SHAs,
 runtime/release pins, active issue/PR status, temporary migration phases and
-short-lived execution sequences belong in GitHub and `docs/plan.md`.
+short-lived execution sequences belong in GitHub and `docs/plan.md`. Historical
+context belongs in `docs/log.md` only when it is useful enough to retain.
 
 Repository-specific durable role and ownership boundaries may remain in the
 consumer handoff when they help route work correctly.
