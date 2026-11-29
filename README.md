@@ -27,6 +27,12 @@ The [public overview page](https://brainboxemb.github.io/meta.cad.solidcraft/) i
   selection between the light main-only and integrated repository models,
   including template-first infrastructure adoption.
 
+## Shared website styling
+
+- [`docs/hugo-pages-styling.md`](docs/hugo-pages-styling.md) — common
+  Hugo/Hextra visual baseline, page-specific presentation boundaries and
+  rendered-page verification for CAD, Forge and CAD Reference.
+
 ## Shared templates
 
 - [`templates/docs/plan.md`](templates/docs/plan.md) — structural guide
