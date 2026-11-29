@@ -1,20 +1,17 @@
 # Repository development models
 
-This document defines two repository-development models for the SolidCraft/CAD
-repository family.
+Use only as much branch, CI and integration infrastructure as the repository
+actually needs.
 
-The goal is to use only as much branch, CI and merge infrastructure as the
-repository actually needs.
+## Light model
 
-## Model A — light repository
+Use the light model when:
 
-Use the light model for small tools and supporting repositories where:
-
-- one maintainer/source lane is sufficient;
-- local tests are deterministic and cheap enough to run routinely;
-- there is no separate integration qualification lane;
-- there is no generated build/publication state that needs promotion;
-- repository changes have a small, well-tested surface.
+- one permanent source lane is sufficient;
+- the normal local test gate is deterministic and cheap enough to run routinely;
+- there is no separate integration/qualification lane;
+- there is no development-versus-stable generated publication state;
+- focused work-branch build selection is not required.
 
 Typical shape:
 
@@ -22,171 +19,105 @@ Typical shape:
 main
 ```
 
-Normal work may happen directly on `main`.
+Normal maintainer work may happen directly on `main` after the cheap local
+gate is green. A short-lived branch/PR remains available when a change needs
+separate review, but it does not justify a permanent `dev` branch by itself.
 
-A short-lived branch/PR remains available for an unusually risky, review-heavy
-or externally contributed change, but it is not the normal development path and
-does not justify a permanent `dev` branch.
-
-Expected infrastructure:
+Expected baseline:
 
 - one permanent source branch: `main`;
-- fast local unit/structural tests;
-- simple CI on pushes to `main`;
-- optional PR CI;
+- fast local tests;
+- simple CI;
 - no permanent `dev` or `exp`;
-- no `build.yml` unless a demonstrated focused-build need exists;
-- no promotion or synchronization workflow between permanent source lanes.
+- no `build.yml` without a demonstrated selection need;
+- no permanent-lane promotion or synchronization machinery.
 
-A failed post-push CI run is repaired forward on `main`; the model depends on
-local tests being cheap enough to catch normal mistakes before push.
+`template.cad.tool-project` is the current acceptance owner for this model.
 
-### Test-cost criterion
+## Integrated model
 
-The exact test budget belongs to the repository, not this shared document.
-
-As a practical selection heuristic, the normal local gate for a light
-repository should feel like an ordinary development command measured in
-seconds, not a qualification workflow measured in minutes.
-
-For the current `tool.cad.git-project` prototype, the first nine tests ran in:
-
-- 0.275 seconds on the Ubuntu GitHub runner;
-- 3.642 seconds on the Windows GitHub runner.
-
-The complete GitHub workflow took roughly 27 seconds because runner checkout,
-Python setup and package installation dominate the actual test execution.
-
-That profile supports the light model.
-
-## Model B — integrated repository
-
-Use the integrated model when the repository genuinely needs a separate
-development/integration lane or selective qualification.
+Use the integrated model only when a repository has a demonstrated need for
+separate integration lanes, selective qualification or durable generated
+evidence.
 
 Typical shape:
 
 ```text
-          issue/*
-             |
-             v
-exp <----> dev ----> main
-            |
-            +--> build/test selection
-            +--> integration qualification
+short-lived work
+      |
+      v
+     dev ----> main
+      ^
+      |
+     exp        optional
 ```
 
-`exp` is optional. `dev` and `main` have distinct roles.
-
-Expected infrastructure may include:
+Expected capabilities may include:
 
 - stable `main`;
 - permanent `dev`;
 - optional permanent `exp`;
-- short-lived work branches;
-- `ci.yml` for repository/build configuration;
-- `build.yml` for explicit focused work-branch selection;
-- policy-owned integration and merge-method selection;
-- explicit promotion and permanent-lane synchronization rules;
-- owner-local fast tests plus outer integration/runtime qualification;
-- generated build evidence or publication state where the repository requires
-  it.
+- focused work-branch selection;
+- owner-local fast tests plus broader integration/runtime qualification;
+- repository-owned merge/integration policy;
+- explicit permanent-branch synchronization;
+- development/stable generated evidence.
 
-Forge and `template.cad.model-project` are examples of repositories whose
-current requirements justify this class.
+Forge/library-style repositories use `template.cad.library` as their
+infrastructure acceptance owner.
 
-Do not adopt this model merely because another repository uses it. Permanent
-lanes and selective build machinery carry maintenance and user cost.
+CAD model projects use `template.cad.model-project`.
 
-## Choosing a model
+## Selection rule
 
-Prefer the light model unless a concrete requirement needs the integrated
-model.
+Prefer the light model until a concrete requirement needs the integrated model.
 
-Signals that justify the integrated model include:
+Unit tests alone do not justify permanent `dev`/`exp` branches, focused
+`build.yml` selection or promotion machinery.
 
-- several independently owned modules/models need integration before stable
-  release;
-- real runtime/container qualification is materially more expensive than local
-  unit tests;
-- work-branch selection is needed to keep feedback practical;
-- permanent generated evidence differs between development and stable scopes;
-- experimental work needs a durable lane separate from normal development;
-- stable releases/promotions require an explicit accepted-development
-  checkpoint.
+Signals for the integrated model include:
 
-The presence of unit tests alone does not justify `dev`, `exp`,
-`ci.yml` or `build.yml`.
+- materially expensive runtime/integration qualification;
+- several independently integrated owners;
+- a durable experimental lane;
+- focused selection needed for acceptable feedback time;
+- generated evidence that has distinct development/stable lifecycles;
+- a real stable-promotion checkpoint.
 
-## Template-first infrastructure rule
+The consumer repository owns its concrete test budgets and branch details.
 
-Shared repository infrastructure is proven in a template project before a
-production consumer becomes the first implementation.
+## Template-first rule
 
-This rule applies at every repository class boundary. A pattern proven in the
-light tool template is not automatically considered proven for a Forge/library
-repository with a different branch and CI model.
+Reusable repository infrastructure is implemented and accepted in the matching
+template before a production consumer adopts it.
 
-For the current local Codex/Git workflow the required chain is:
+Current ownership:
+
+| Repository type | Acceptance template |
+| --- | --- |
+| Light CAD support/tool repository | `template.cad.tool-project` |
+| Forge/library-style CAD repository | `template.cad.library` |
+| CAD model project | `template.cad.model-project` |
+
+For the local Git workflow the proven chain is:
 
 ```text
 template.cad.tool-project
         |
-        | prove light repository/test baseline
         v
 tool.cad.git-project
         |
-        | implement and prove cad-git behavior
         v
 template.cad.library
         |
-        | prove main/dev/exp + build.yml + VS Code integration
         v
 lib.py.solidcraft.forge
 ```
 
-Forge must never be the first consumer of a new reusable library-repository
-infrastructure behavior.
+A consumer may expose a requirement, but reusable infrastructure is moved to
+the appropriate template and proven there before consumer adoption.
 
-For CAD model-project infrastructure the equivalent consumer path starts at
-`template.cad.model-project` before the product CAD repository adopts it.
+When a consumer discovers a generic infrastructure defect, fix and prove the
+generic behavior in the owning template first, then update the consumer.
 
-This applies to branch policy, CI shape, local developer tooling integration,
-build selection, publication layout and similar repository infrastructure.
-
-A consumer may expose a concrete need, but the reusable implementation moves to
-the appropriate template before consumer adoption.
-
-## Template owners
-
-Current mapping:
-
-| Repository type | Template |
-| --- | --- |
-| CAD model project | `template.cad.model-project` |
-| Forge/library-style CAD repository | `template.cad.library` |
-| Light CAD support/tool repository | `template.cad.tool-project` |
-
-`template.cad.tool-project` is the implementation/acceptance owner for the
-light model.
-
-`tool.cad.git-project` PR #1 remains a command prototype until it adopts the
-accepted light-template baseline.
-
-The reusable `cad-git` integration for Forge/library repositories is tracked
-in `template.cad.library` #124 and must be accepted there before Forge adopts
-it.
-
-## Adoption discipline
-
-When a template pattern is accepted:
-
-1. keep the template as the implementation reference;
-2. adopt it in the consumer with the smallest repository-specific delta;
-3. keep consumer-specific product behavior out of the template;
-4. if the consumer discovers a generic infrastructure defect, fix/prove it in
-   the template first, then update the consumer;
-5. when crossing into another repository class, prove the integration again in
-   that class's template before the real consumer.
-
-This avoids slowly creating different branch/CI conventions in every repository.
+Do not copy the most complex repository model into every repository by default.
