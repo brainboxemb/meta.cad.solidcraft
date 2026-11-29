@@ -16,6 +16,7 @@ The [public overview page](https://brainboxemb.github.io/meta.cad.solidcraft/) i
 
 ## Shared engineering principles
 
+- [`docs/python-coding-style.md`](docs/python-coding-style.md) — shared Python baseline for libraries, tools and support scripts: Google Python Style Guide plus mandatory public/high-level-first stepdown ordering.
 - [`docs/engineering-principles.md`](docs/engineering-principles.md) —
   cross-repository constraints for runtime performance, development-cycle
   performance and agent-manageable structure. Consumer repositories own the
