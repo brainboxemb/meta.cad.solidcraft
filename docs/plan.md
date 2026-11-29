@@ -2,12 +2,6 @@
 
 This file contains only unfinished work in `meta.cad.solidcraft`.
 
-## Repository development models
-
-Meta #20 defines when a repository should use the light main-only model versus
-the complex main/dev/optional-exp model and which template must prove reusable
-infrastructure before consumer adoption.
-
 ## Shared Hugo base
 
 Meta #1 owns the remaining shared Hugo-base decision before further CAD/Forge

@@ -44,6 +44,9 @@ being owned by the same GitHub account alone is not sufficient.
 - [`docs/local-codex-development.md`](docs/local-codex-development.md) —
   user-facing workflow for ChatGPT planning/review, local VS Code + Codex
   implementation and policy-safe repository/GitHub handoff.
+- [`docs/repository-development-models.md`](docs/repository-development-models.md) —
+  selection between the light main-only and integrated repository models,
+  including template-first infrastructure adoption.
 
 ## Shared templates
 
@@ -75,6 +78,8 @@ authoritative.
 - [`docs/plan.md`](docs/plan.md) — unfinished work in this meta repository.
 - [`docs/local-codex-development.md`](docs/local-codex-development.md) —
   practical local development workflow and required safe command surface.
+- [`docs/repository-development-models.md`](docs/repository-development-models.md) —
+  choose the repository model before adding branch/CI infrastructure.
 
 Prefer links over copied policy and add a shared rule only when there is real
 cross-repository need.
