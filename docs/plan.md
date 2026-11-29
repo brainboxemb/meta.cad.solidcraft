@@ -4,8 +4,10 @@ This file contains only unfinished work in `meta.cad.solidcraft`.
 
 ## Shared Hugo base
 
-Meta #1 owns the remaining shared Hugo-base decision before further CAD/Forge
-presentation divergence.
+Follow the [shared Hugo Pages styling contract](hugo-pages-styling.md).
+Meta #1 tracks the remaining template-first alignment of shared presentation
+primitives where necessary. API-specific refinement and visual acceptance stay
+with the owning site.
 
 ## Shared command conventions
 
