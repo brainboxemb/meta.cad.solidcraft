@@ -38,10 +38,28 @@ CAD #205 will adopt that contract once the owner decision is complete.
 Keep this work descriptive only; build execution and generated verification
 facts remain outside `model.yml`.
 
+### WS3 — repository development models
+
+Meta #20 defines two repository-development models:
+
+- light: one permanent `main`, fast local tests and simple CI;
+- integrated: `main` + `dev` + optional `exp`, focused build selection and
+  explicit integration/promotion behavior where the repository requires it.
+
+New reusable repository infrastructure is proven in the appropriate template
+project before production consumer adoption.
+
+The current template mapping is:
+
+- `template.cad.model-project` for CAD model-project infrastructure;
+- `template.cad.library` for Forge/library-style infrastructure;
+- proposed `template.cad.tool-project` for light CAD support/tool repositories.
+
 ## Open issue assignment
 
 | Issue | Repository | Status | Next action |
 | --- | --- | --- | --- |
+| #20 | meta | now | Accept the light/integrated models and template-first rule; create/prove the light tool template before adopting it in `tool.cad.git-project`. |
 | #2 | meta | now | Continue coordination of tool.cad.ci API/architecture qualification without taking implementation ownership. |
 | #1 | meta | now | Finish the shared Hugo-base decision before more CAD/Forge page divergence. |
 | #205 | CAD | next | Adopt the canonical shared `model.yml` contract after Forge #703. |
@@ -50,10 +68,13 @@ facts remain outside `model.yml`.
 
 ## Shared engineering principles
 
-The repository now owns a small durable convention for runtime performance,
+The repository owns small durable conventions for runtime performance,
 development-cycle performance and agent-manageable repository structure at
-`docs/engineering-principles.md`. Concrete budgets and implementation remain
-with consumer repositories.
+`docs/engineering-principles.md`.
+
+Repository development shape is selected through
+`docs/repository-development-models.md`. Concrete test budgets and
+implementation remain with their owning repositories/templates.
 
 ## Recently completed
 
@@ -68,4 +89,6 @@ with consumer repositories.
 
 ## Next checkpoint
 
-Keep the shared documentation conventions small and finish the remaining active meta work without centralizing consumer status.
+Accept Meta #20, then prove the light repository infrastructure in its template
+before treating the current `tool.cad.git-project` prototype as production
+baseline.
