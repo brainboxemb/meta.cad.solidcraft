@@ -40,6 +40,9 @@ being owned by the same GitHub account alone is not sufficient.
   cross-repository constraints for runtime performance, development-cycle
   performance and agent-manageable structure. Consumer repositories own the
   concrete implementation and measurements.
+- [`docs/repository-development-models.md`](docs/repository-development-models.md) —
+  light `main`-only versus integrated `dev/main/exp` repository models,
+  including the template-first infrastructure rule.
 
 ## Shared templates
 
@@ -69,6 +72,8 @@ authoritative.
 
 - [`AGENTS.md`](AGENTS.md) — maintenance instructions and language rules.
 - [`docs/plan.md`](docs/plan.md) — unfinished work in this meta repository.
+- [`docs/repository-development-models.md`](docs/repository-development-models.md) —
+  choose the light or integrated repository model before adding infrastructure.
 
 Prefer links over copied policy and add a shared rule only when there is real
 cross-repository need.
