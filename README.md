@@ -51,7 +51,9 @@ being owned by the same GitHub account alone is not sufficient.
 ## Shared templates
 
 - [`templates/docs/plan.md`](templates/docs/plan.md) — structural guide
-  for the current repository plan (`docs/plan.md`).
+  for current unfinished work (`docs/plan.md`).
+- [`templates/docs/log.md`](templates/docs/log.md) — optional retained
+  historical/evidence context (`docs/log.md`).
 - [`templates/docs/handoff.md`](templates/docs/handoff.md) — structural guide
   for a session-entrypoint handoff (`docs/handoff.md`).
 - [`templates/docs/CHANGELOG.md`](templates/docs/CHANGELOG.md) — generic release

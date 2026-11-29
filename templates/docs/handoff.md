@@ -10,8 +10,8 @@ plan. Current work must always be derived from live GitHub state and the
 canonical stable-branch `docs/plan.md` (normally `main`).
 
 Shared SolidCraft/CAD documentation conventions live in
-`brainboxemb/meta.cad.solidcraft`. Use
-`templates/docs/plan.md` and `templates/docs/handoff.md` there as structural
+`brainboxemb/meta.cad.solidcraft`. Use `templates/docs/plan.md`,
+`templates/docs/log.md` and `templates/docs/handoff.md` there as structural
 references.
 
 ## Handoff message
@@ -53,11 +53,12 @@ Durable working rules:
   synchronized projections, not independent plans.
 
 Shared document structures live in brainboxemb/meta.cad.solidcraft:
-templates/docs/plan.md and templates/docs/handoff.md.
+templates/docs/plan.md, templates/docs/log.md and templates/docs/handoff.md.
 
 Do not copy exact current SHAs, runtime/release pins, active issue/PR status,
 temporary migration phases or a short-lived "next actions" list into this
-handoff. Those facts belong in GitHub and docs/plan.md.
+handoff. Current work belongs in GitHub and docs/plan.md. Retained history or
+evidence belongs in docs/log.md only when it remains useful.
 ~~~
 
 ## Template guidance
