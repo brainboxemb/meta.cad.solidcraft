@@ -12,6 +12,8 @@ second issue tracker.
 
 **[CAD repository overview](docs/repositories.md)** — grouped links and one-line responsibilities for the SolidCraft/CAD repository family, including model projects, tools, libraries, CI, templates and earlier experiments. The page also identifies the existing explicit documentation-convention scope (†); navigation links do not extend that scope.
 
+The [public overview page](https://brainboxemb.github.io/meta.cad.solidcraft/) is generated from the same Markdown source. The Pages workflow builds only the overview, stores the rendered site on the `gh-pages` branch, and deploys it when Pages is enabled. In Settings → Pages select **GitHub Actions** and run **Repository overview Pages** once to activate automatic deployment. Update only `docs/repositories.md` on main; never edit generated HTML.
+
 ## Shared engineering principles
 
 - [`docs/engineering-principles.md`](docs/engineering-principles.md) —

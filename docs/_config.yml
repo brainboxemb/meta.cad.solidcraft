@@ -1,0 +1,12 @@
+title: BrainboxEmb CAD
+description: Repository map
+theme: jekyll-theme-minimal
+url: https://brainboxemb.github.io
+baseurl: /meta.cad.solidcraft
+markdown: kramdown
+exclude:
+  - repositories.md
+  - plan.md
+  - engineering-principles.md
+  - local-codex-development.md
+  - repository-development-models.md

@@ -1,0 +1,68 @@
+name: Repository overview Pages
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['docs/repositories.md', 'docs/index.md', 'docs/_config.yml', '.github/workflows/pages.yml']
+  push:
+    branches: [main]
+    paths: ['docs/repositories.md', 'docs/index.md', 'docs/_config.yml', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: overview-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site
+      - name: Check overview
+        run: grep -F '2026-011-03.cad.solidcraft-model-dev' _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+      - uses: actions/upload-artifact@v7
+        with:
+          name: overview-site
+          path: ./_site
+
+  publish-branch:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: overview-site
+          path: ./public
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./public
+
+  deploy:
+    needs: publish-branch
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
